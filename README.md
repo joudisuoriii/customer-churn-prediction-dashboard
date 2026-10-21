@@ -75,7 +75,7 @@ Die Ergebnisse des Modellvergleichs sind:
 | Random Forest | 0.8510 | 0.6507 | 0.5794 | 0.6130 | 0.8628 |
 | XGBoost | 0.8610 | 0.6830 | 0.5925 | 0.6345 | 0.8807 |
 
-Auf Grundlage des Modellvergleichs wurde XGBoost für den finalen Prototyp ausgewählt. Das Modell erzielt im Vergleich die höchste Accuracy, den höchsten F1-Score sowie den höchsten ROC-AUC-Wert.
+Auf Grundlage des Modellvergleichs wurde XGBoost für den finalen Prototyp ausgewählt. Das Modell erzielt im Vergleich die höchste Accuracy, Precision, den höchsten F1-Score sowie den höchsten ROC-AUC-Wert.
 
 ## Explainable Artificial Intelligence
 
