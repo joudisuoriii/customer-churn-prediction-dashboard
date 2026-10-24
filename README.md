@@ -1,73 +1,72 @@
-# Customer-Churn-Prediction-Dashboard
+# Customer Churn Prediction Dashboard
 
-Dieses Projekt stellt den aktuellen Prototyp eines Entscheidungsunterstützungssystems zur Vorhersage von Kundenabwanderung im Bankensektor dar und wird im Rahmen einer Bachelorarbeit im Studiengang Wirtschaftsinformatik entwickelt.
+Ein interaktives Dashboard zur Vorhersage von Kundenabwanderung im Bankensektor. Es schätzt das Churn-Risiko einzelner Kunden und erklärt die Vorhersage mit SHAP.
 
-## Ziel des Projekts
+## Quick Start
 
-Ziel ist die Entwicklung eines interpretierbaren Decision Support Systems (DSS), das Machine-Learning-basierte Churn-Prognosen mit lokalen SHAP-Erklärungen in einem interaktiven Streamlit-Dashboard verbindet.
+### 1. Repository herunterladen
 
-Der Prototyp kombiniert:
+```bash
+git clone https://github.com/joudisuoriii/customer-churn-prediction-dashboard.git
+cd customer-churn-prediction-dashboard
+```
 
-- Logistische Regression
-- Random Forest
-- XGBoost
-- SMOTE zur Behandlung des Klassenungleichgewichts
-- SHAP zur Interpretation der Modellvorhersagen
-- Streamlit zur interaktiven Darstellung der Ergebnisse
+### 2. Umgebung einrichten
+
+Voraussetzung: Python 3.12 und pip. Entwickelt wurde lokal mit Python 3.12.2; eine frische Installation wurde hier nicht erneut getestet.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Windows PowerShell: .venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+### 3. Datensatz bereitstellen
+
+Lade den Datensatz [Bank Customer Churn Prediction auf Kaggle](https://www.kaggle.com/datasets/murilozangari/customer-churn-from-a-bank) herunter und lege die Datei `Churn_Modelling.csv` unter `data/Churn_Modelling.csv` ab. Die CSV-Datei wird nicht im Repository gespeichert. Weitere Hinweise: [data/README.md](data/README.md).
+
+### 4. Modell erzeugen und Dashboard starten
+
+Führe die Befehle aus dem Stammverzeichnis des Repositorys aus:
+
+```bash
+python save_final_model.py
+streamlit run prototype/app.py
+```
+
+Das erste Skript erzeugt bei Bedarf `prototype/model/` und speichert dort die benötigten Modell-Dateien. Falls der Datensatz oder die erzeugten Modell-Dateien fehlen, kann das Dashboard nicht gestartet werden.
+
+## So funktioniert das Dashboard
+
+1. Gib die Daten eines Bankkunden ein, zum Beispiel Alter, Kredit-Score, Kontostand, Anzahl der Produkte und Aktivitätsstatus.
+2. Klicke auf **„Abwanderungsrisiko berechnen“**.
+3. Das Dashboard zeigt die prognostizierte Abwanderungswahrscheinlichkeit, eine Risikokategorie und eine lokale SHAP-Erklärung für diesen Kunden.
+
+Die Risikokategorien im Prototyp sind:
+- **Gering:** unter 30 %
+- **Mittel:** 30 % bis unter 60 %
+- **Hoch:** ab 60 %
+
+Die Anwendung unterstützt die Entscheidungsfindung. Sie führt keine automatischen Kundenbindungsmaßnahmen aus.
 
 ## Datensatz
 
-Für die Untersuchung wird ein Bankkunden-Datensatz mit insgesamt 10.000 Kunden verwendet.
-
-Die Zielvariable verteilt sich wie folgt:
+Verwendet wird der öffentliche Kaggle-Datensatz „Bank Customer Churn Prediction“ von Murilo Zangari. Er enthält 10.000 Datensätze:
 
 - 7.963 Kunden ohne Abwanderung (79,63 %)
-- 2.037 abgewanderte Kunden (20,37 %)
+- 2.037 Kunden mit Abwanderung (20,37 %)
 
-### Datenquelle
+Quelle: [Kaggle – Bank Customer Churn Prediction](https://www.kaggle.com/datasets/murilozangari/customer-churn-from-a-bank)
 
-Für die Untersuchung wird der öffentlich verfügbare Kaggle-Datensatz „Customer Churn from a Bank“ verwendet:
+## Modelle und Ergebnisse
 
-https://www.kaggle.com/datasets/murilozangari/customer-churn-from-a-bank
+Das Projekt umfasst folgende Schritte:
 
-Die verwendete Datei `Churn_Modelling.csv` enthält 10.000 Bankkundendatensätze. Die CSV-Datei wird nicht direkt in diesem Repository bereitgestellt.
-
-Für die lokale Ausführung muss die Datei unter folgendem Pfad abgelegt werden:
-
-```text
-data/Churn_Modelling.csv
-```
-
-## Methodisches Vorgehen
-
-Der technische Workflow umfasst folgende Schritte:
-
-1. Explorative Datenanalyse (EDA)
-2. Datenaufbereitung und Vorverarbeitung
-3. Aufteilung in Trainings- und Testdaten
-4. Anwendung von SMOTE ausschließlich auf die Trainingsdaten
-5. Training und Vergleich der drei Klassifikationsmodelle
-6. Evaluation anhand mehrerer Metriken:
-   - Accuracy
-   - Precision
-   - Recall
-   - F1-Score
-   - ROC-AUC
-7. Auswahl eines geeigneten Modells anhand der Evaluationsergebnisse
-8. Interpretation der Modellvorhersagen mit SHAP
-9. Integration des ausgewählten Modells und der SHAP-Erklärungen in ein Streamlit-Dashboard
-
-## Modellvergleich
-
-In der Untersuchung werden drei Klassifikationsmodelle auf derselben Datenbasis miteinander verglichen:
-
-- Logistische Regression
-- Random Forest
-- XGBoost
-
-Die Modelle werden anhand von Accuracy, Precision, Recall, F1-Score und ROC-AUC evaluiert.
-
-Die Ergebnisse des Modellvergleichs sind:
+1. Explorative Datenanalyse (EDA) und Vorverarbeitung
+2. Stratifizierter Train-Test-Split: 70 % Training und 30 % Test
+3. Anwendung von SMOTE ausschließlich auf den Trainingsdaten
+4. Training und Vergleich von logistischer Regression, Random Forest und XGBoost
+5. Bewertung der Modelle und Integration der SHAP-Analyse in das Dashboard
 
 | Modell | Accuracy | Precision | Recall | F1-Score | ROC-AUC |
 |---|---:|---:|---:|---:|---:|
@@ -75,42 +74,20 @@ Die Ergebnisse des Modellvergleichs sind:
 | Random Forest | 0.8510 | 0.6507 | 0.5794 | 0.6130 | 0.8628 |
 | XGBoost | 0.8610 | 0.6830 | 0.5925 | 0.6345 | 0.8807 |
 
-Auf Grundlage des Modellvergleichs wurde XGBoost für den finalen Prototyp ausgewählt. Das Modell erzielt im Vergleich die höchste Accuracy, den höchsten F1-Score sowie den höchsten ROC-AUC-Wert.
+XGBoost erzielt die höchsten Werte bei Accuracy, Precision, F1-Score und ROC-AUC und wurde für den Prototyp ausgewählt. Die logistische Regression hat den höchsten Recall, aber eine deutlich niedrigere Precision und einen niedrigeren F1-Score.
 
-## Explainable Artificial Intelligence
+## SHAP-Erklärungen
 
-Zur Interpretation der Modellvorhersagen wird SHAP (SHapley Additive exPlanations) eingesetzt.
+SHAP (*SHapley Additive exPlanations*) hilft dabei, die Vorhersagen des Modells nachvollziehbarer zu machen:
 
-SHAP ermöglicht es, den Beitrag einzelner Merkmale zu einer konkreten Modellvorhersage darzustellen. Dadurch kann neben dem prognostizierten Abwanderungsrisiko nachvollzogen werden, welche Merkmale die jeweilige Vorhersage des Modells beeinflusst haben.
+- **Global:** Welche Merkmale sind über alle Kunden hinweg besonders wichtig?
+- **Lokal:** Welche Merkmale tragen bei einem einzelnen Kunden zur konkreten Vorhersage bei?
 
-Die SHAP-Analyse wird sowohl zur Untersuchung der globalen Merkmalsrelevanz als auch zur lokalen Erklärung einzelner Kundenprognosen eingesetzt.
+Die globalen Analyseergebnisse liegen in `shap_results/`. Die lokale SHAP-Erklärung wird im Dashboard angezeigt.
 
-## Streamlit-Prototyp
+## Installation und Ausführung
 
-Das interaktive Dashboard dient als Entscheidungsunterstützung und stellt unter anderem folgende Informationen dar:
-
-- prognostizierte Abwanderungswahrscheinlichkeit
-- Risikokategorie
-- wichtigste Einflussfaktoren der individuellen Vorhersage
-- lokale SHAP-Erklärung der jeweiligen Vorhersage
-
-Die Risikokategorien werden im Prototyp anhand der prognostizierten Abwanderungswahrscheinlichkeit wie folgt dargestellt:
-
-- geringes Risiko: unter 30 %
-- mittleres Risiko: 30 % bis unter 60 %
-- hohes Risiko: ab 60 %
-
-Das System dient ausschließlich der Entscheidungsunterstützung und trifft keine automatischen Entscheidungen über Kundenbindungsmaßnahmen.
-
-## Installation und lokale Ausführung
-
-Die für das Projekt benötigten Python-Bibliotheken sind in der Datei `requirements.txt` aufgeführt und können mit folgendem Befehl installiert werden:
-
-```bash
-pip install -r requirements.txt
-```
-
-Die einzelnen Analyseschritte können anschließend über die entsprechenden Python-Skripte ausgeführt werden:
+Alle Befehle in diesem Abschnitt werden aus dem Stammverzeichnis des Repositorys ausgeführt. Nach dem Einrichten der Umgebung und dem Ablegen des Datensatzes können die Analyse- und Auswertungsskripte in folgender Reihenfolge ausgeführt werden:
 
 ```bash
 python churn_analysis.py
@@ -120,45 +97,54 @@ python evaluate_model.py
 python shap_analysis.py
 ```
 
-Der Streamlit-Prototyp befindet sich unter:
+`save_final_model.py` liest `data/Churn_Modelling.csv` und erstellt bei Bedarf den Ordner `prototype/model/`. Die Skripte `evaluate_model.py` und `shap_analysis.py` benötigen die von `save_final_model.py` erzeugten Modell-Dateien.
 
-```text
-prototype/app.py
-```
-
-Nach dem Training und Export des finalen Modells kann das Dashboard mit folgendem Befehl gestartet werden:
+Zum Starten des Dashboards:
 
 ```bash
 streamlit run prototype/app.py
 ```
 
-Für die Ausführung des Dashboards werden die zuvor durch `save_final_model.py` erzeugten Modell- und Vorverarbeitungsdateien benötigt. Diese werden lokal im Verzeichnis `prototype/model/` generiert und sind nicht Bestandteil des Repositories.
+Das Dashboard verwendet diese Dateien in `prototype/model/`:
+
+- `final_xgboost.pkl`
+- `final_transformer.pkl`
+- `final_feature_names.pkl`
+
+## Was machen die Skripte?
+
+| Skript | Aufgabe | Erzeugte Dateien bzw. Ergebnisse |
+|---|---|---|
+| `churn_analysis.py` | Explorative Datenanalyse | Grafiken in `eda_results/`, z. B. `01_churn_verteilung.png` bis `05_kontostand_vs_churn.png` |
+| `ml_comparison.py` | Modelle trainieren und vergleichen | `ml_results/modell_vergleich.csv` und Konfusionsmatrizen in `ml_results/` |
+| `save_final_model.py` | Finales XGBoost-Modell und Vorverarbeitung speichern | `prototype/model/final_xgboost.pkl`, `final_transformer.pkl`, `final_feature_names.pkl` |
+| `evaluate_model.py` | Finales Modell evaluieren | `prototype/confusion_matrix.png`, `prototype/roc_curve.png` |
+| `shap_analysis.py` | Globale und lokale SHAP-Analyse | Grafiken und Werte in `shap_results/`, darunter `shap_summary.png`, `shap_feature_importance.png` und `shap_werte_testdatensatz.csv` |
 
 ## Projektstruktur
 
 ```text
 .
 ├── churn_analysis.py
-├── evaluate_model.py
 ├── ml_comparison.py
 ├── save_final_model.py
+├── evaluate_model.py
 ├── shap_analysis.py
 ├── requirements.txt
-├── data/                       # lokal, enthält Churn_Modelling.csv
-├── eda_results/                # Ergebnisse der explorativen Datenanalyse
-├── ml_results/                 # Ergebnisse des Modellvergleichs
-├── shap_results/               # Ergebnisse der SHAP-Analyse
+├── data/
+│   └── README.md                 # Anleitung zum lokalen Datensatz
+├── eda_results/                  # Ergebnisse der explorativen Datenanalyse
+├── ml_results/                   # Ergebnisse des Modellvergleichs
+├── shap_results/                 # SHAP-Grafiken und -Werte
 └── prototype/
-    ├── app.py
+    ├── app.py                    # Streamlit-Dashboard
     ├── confusion_matrix.png
     ├── roc_curve.png
-    └── model/                  # lokal erzeugte Modell-Dateien
+    └── model/                    # lokal erzeugte Modell-Dateien
 ```
+
+Die Datendatei `data/Churn_Modelling.csv` und die erzeugten `.pkl`-Dateien werden nicht im Repository versioniert.
 
 ## Status
 
-Dieses Repository enthält den aktuellen technischen Prototyp des Projekts.
-
-Die Datenanalyse, der Vergleich der Klassifikationsmodelle, das Training des ausgewählten XGBoost-Modells, die Modellevaluation, die SHAP-Analyse sowie die Integration in das Streamlit-Dashboard sind im aktuellen Prototyp umgesetzt.
-
-Die Implementierung befindet sich im Rahmen der Bachelorarbeit in Weiterentwicklung und kann auf Grundlage methodischer Anforderungen sowie des Feedbacks der Betreuungsperson weiter angepasst werden.
+Der technische Prototyp umfasst Datenanalyse, Modellvergleich, XGBoost-Training, Evaluation, SHAP-Analyse und das Streamlit-Dashboard. Im Rahmen der Bachelorarbeit kann die Implementierung anhand methodischer Anforderungen und des Feedbacks der Betreuungsperson weiter angepasst werden.
